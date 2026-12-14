@@ -1,0 +1,9 @@
+{
+  "info": {"name":"Week 12 — JWT Login and Protected API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"token","value":"","type":"string"}],
+  "item": [
+    {"name":"01 Products — No Token","request":{"method":"GET","auth":{"type":"noauth"},"url":"http://localhost:8081/api/products"}},
+    {"name":"02 Login — Success","request":{"method":"POST","auth":{"type":"noauth"},"header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8081/api/auth/login","body":{"mode":"raw","raw":"{\n  \"username\": \"admin\",\n  \"password\": \"password123\"\n}","options":{"raw":{"language":"json"}}}},"event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.collectionVariables.unset('token');","if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"]}}]},
+    {"name":"03 Products — Bearer","request":{"method":"GET","auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},"url":"http://localhost:8081/api/products"}}
+  ]
+}
